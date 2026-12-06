@@ -3,20 +3,18 @@ public:
     int majorityElement(vector<int>& nums) {
         int n=nums.size();
 
-        int count=0;
-        int candidate=-1;
+        int ele=0,cnt=0;
 
         for(int i=0;i<n;i++){
-            if(count==0){
-                candidate=nums[i];
-                count++;
-            }else if(nums[i]==candidate){
-                count++;
-            }else{
-                count--;
-            }
+           if(cnt==0){
+            cnt=1;
+            ele = nums[i];
+           }else if(nums[i]==ele){
+            cnt++;
+           }else{
+            cnt--;
+           }
         }
-
-        return candidate;
+        return ele;
     }
 };
